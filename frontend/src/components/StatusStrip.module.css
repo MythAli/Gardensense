@@ -1,0 +1,147 @@
+.strip {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1.5fr 3fr;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem 1.25rem;
+  background-color: rgb(17, 24, 21);
+  border: 1px solid rgb(38, 48, 42);
+  border-radius: 1rem;
+}
+
+.sectionLabel {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgb(82, 184, 82);
+  margin: 0 0 0.6rem;
+}
+
+/* THE BOXES: the water health verdict and each sensor reading share the same box, title/value stacked */
+.verdict,
+.sensorBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* WATER HEALTH: the headline output of the cameras + sensors combined (border follows its status color) */
+.verdict {
+  border: 1px solid currentColor;
+}
+
+.verdictLabel {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: currentColor;
+}
+
+.verdictPct {
+  font-size: 0.9rem;
+  color: rgb(160, 172, 165);
+}
+
+/* The reasons behind the verdict, in small gray text under it */
+.reasons {
+  margin: 0.4rem 0 0;
+  padding-left: 1rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: rgb(160, 172, 165);
+}
+
+/* SENSORS: two boxes side by side, no status color so the border is neutral */
+.sensorGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.sensorBox {
+  border: 1px solid rgb(60, 72, 65);
+}
+
+/* Titles of the sensor boxes and camera chips (light mint, brighter than the old gray) */
+.sensorTitle {
+  font-size: 0.9rem;
+  color: rgb(82, 184, 82);
+}
+
+.sensorValue {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* IMAGE ANALYSIS: one chip per camera, each colored by its own status */
+.cameraGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.5rem;
+}
+
+.cameraChip {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.5rem;
+  background-color: rgb(24, 32, 28);
+  border-left: 3px solid currentColor;
+}
+
+.cameraName {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgb(82, 184, 82);
+}
+
+.cameraResult {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1.25;
+  padding: 0.15rem 0;
+}
+
+/* STATUS COLORS */
+.status_healthy,
+.chip_healthy {
+  color: rgb(94, 201, 133);
+}
+
+.status_warning,
+.chip_warning {
+  color: rgb(230, 180, 60);
+}
+
+.status_alert,
+.chip_alert {
+  color: rgb(226, 96, 90);
+}
+
+.status_none,
+.chip_none {
+  color: rgb(110, 122, 115);
+}
+
+/* Stack the three sections as the screen gets narrower */
+@media (max-width: 1000px) {
+  .strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .strip > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .strip {
+    grid-template-columns: 1fr;
+  }
+}

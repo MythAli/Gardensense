@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated data
+backend/storage/
+backend/inference/crops/
+backend/data/
+frontend/build/
+
+# OS / editor
+.DS_Store
+.vscode/
+.github/modernize/
+
+#
+tflite

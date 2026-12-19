@@ -1,0 +1,71 @@
+.page {
+  min-height: 100vh;
+  background-color: rgb(10, 14, 12);
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    rgba(94, 201, 133, 0.08),
+    transparent 60%
+  );
+  padding: 2rem 2.5rem 4rem;
+}
+
+/* The title on the left, the "Capture now" button on the right */
+.header {
+  max-width: 1200px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgb(148, 219, 172);
+  margin: 0 0 0.4rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+}
+
+.nickname {
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: rgb(232, 94, 220);
+}
+
+.message {
+  max-width: 1200px;
+  margin: 0 auto 1rem;
+  color: rgb(226, 96, 90);
+}
+
+.sectionTitle {
+  max-width: 1200px;
+  margin: 2rem auto 1rem;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgb(82, 184, 82);
+}
+
+.timelineWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.chartsGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}

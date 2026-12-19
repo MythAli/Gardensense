@@ -1,0 +1,32 @@
+{
+  "worker": {
+    "python": "python3",
+    "model": "plant_disease_rgb.tflite",
+    "labels": "class_names.txt",
+    "crop": "sam3-remote",
+    "saveCrops": "crops",
+    "reviewBelow": 0.7,
+    "timeoutMs": 300000
+  },
+  "zones": {
+    "z1": {
+      "species": null,
+      "baselineStart": "2026-12-10T18:35:00Z",
+      "vigor": {
+        "refRoi": [1420, 1060, 120, 250],
+        "roi": [0, 0, 1300, 1200],
+        "maskThreshold": 0.2,
+        "fullScale": 4095,
+        "darkNir": 0.003,
+        "darkRe": 0.003,
+        "maskCleaning": { "open": 1, "close": 2, "minArea": 150 }
+      },
+      "thermal": {
+        "refRoi": [96, 68, 24, 20],
+        "leafRoi": [4, 27, 24, 18],
+        "coolBelow": -0.3,
+        "warmAbove": 0.1
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+psql -U postgres -d gardensense -f db/schema.sql
+psql -U postgres -d gardensense -f db/seed_demo.sql
+psql -U postgres -d gardensense -f db/clear_demo.sql
+
+psql -U postgres -d gardensense -f db/reset_demo.sql
+node scripts/clearCaptureFiles.js
+
+npm run demo:images

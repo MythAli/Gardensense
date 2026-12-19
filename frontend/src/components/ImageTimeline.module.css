@@ -1,0 +1,111 @@
+.scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.timeline {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 100%;
+}
+
+.headerRow,
+.row {
+  display: grid;
+  grid-template-columns: 90px repeat(6, 140px);
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Every frame in a row stretches to the tallest one, so the images stay lined up even when one caption wraps
+    to more lines than the others */
+.row {
+  align-items: stretch;
+}
+
+.rowLabel {
+  align-self: center;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: rgb(198, 232, 210);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.timeLabel {
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgb(110, 122, 115);
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  border: 2px solid currentColor;
+  background-color: rgb(17, 24, 21);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+/* The full caption wraps onto as many lines as it needs. It always has room for 3 lines, so most rows end up
+    the same height, and the text is centered in that space */
+.frameCaption {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(3 * 1.25em + 0.5rem);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  padding: 0.25rem 0.35rem;
+  color: currentColor;
+  background-color: rgb(17, 24, 21);
+  overflow-wrap: anywhere;
+}
+
+
+.frame_healthy {
+  color: rgb(94, 201, 133);
+}
+
+.frame_warning {
+  color: rgb(230, 180, 60);
+}
+
+.frame_alert {
+  color: rgb(226, 96, 90);
+}
+
+.frameEmpty { 
+  height: 120px; background-color: rgb(12, 16, 14);
+}
+
+.frame_none { 
+  color: rgb(110, 122, 115);
+}
+
+/* THE CLICKABLE IMAGE: a plain button around the image, it opens the image full size */
+.imageButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.imageButton:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
